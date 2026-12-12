@@ -9,6 +9,7 @@
 #include <string>
 #include <string_view>
 #include <cctype>
+#include <stdint.h>
 
 namespace cycfi
 {
