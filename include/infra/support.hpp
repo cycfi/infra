@@ -11,15 +11,15 @@
 # include <cmath>
 #endif
 
-#include <cfloat>
-#include <cstdint>
 #include <cassert>
+#include <cfloat>
 #include <chrono>
-#include <limits>
 #include <climits>
+#include <cstdint>
+#include <limits>
+#include <memory>
 #include <string>
 #include <type_traits>
-#include <memory>
 
 namespace cycfi
 {
@@ -148,7 +148,7 @@ namespace cycfi
       struct uint_that_fits_impl<32> { using type = std::uint32_t; };
 
       template <>
-      struct uint_that_fits_impl<64> { using type = uint64_t; };
+      struct uint_that_fits_impl<64> { using type = std::uint64_t; };
 
       constexpr std::size_t size_that_fits_int(std::size_t bits)
       {
@@ -218,32 +218,32 @@ namespace cycfi
    ////////////////////////////////////////////////////////////////////////////
    // integer and binary functions
    ////////////////////////////////////////////////////////////////////////////
-   constexpr int16_t promote(int8_t i)
+   constexpr std::int16_t promote(std::int8_t i)
    {
       return i;
    }
 
-   constexpr uint16_t promote(uint8_t i)
+   constexpr std::uint16_t promote(std::uint8_t i)
    {
       return i;
    }
 
-   constexpr int32_t promote(int16_t i)
+   constexpr std::int32_t promote(std::int16_t i)
    {
       return i;
    }
 
-   constexpr std::uint32_t promote(uint16_t i)
+   constexpr std::uint32_t promote(std::uint16_t i)
    {
       return i;
    }
 
-   constexpr int64_t promote(int32_t i)
+   constexpr std::int64_t promote(std::int32_t i)
    {
       return i;
    }
 
-   constexpr uint64_t promote(uint32_t i)
+   constexpr std::uint64_t promote(std::uint32_t i)
    {
       return i;
    }
@@ -299,29 +299,29 @@ namespace cycfi
    template <std::size_t i>
    using uint_ = static_int<std::size_t, i>;
 
-   template <int8_t i>
-   using int8_ = static_int<int8_t, i>;
+   template <std::int8_t i>
+   using int8_ = static_int<std::int8_t, i>;
 
-   template <uint8_t i>
-   using uint8_ = static_int<uint8_t, i>;
+   template <std::uint8_t i>
+   using uint8_ = static_int<std::uint8_t, i>;
 
-   template <int16_t i>
-   using int16_ = static_int<int16_t, i>;
+   template <std::int16_t i>
+   using int16_ = static_int<std::int16_t, i>;
 
-   template <uint16_t i>
-   using uint16_ = static_int<uint16_t, i>;
+   template <std::uint16_t i>
+   using uint16_ = static_int<std::uint16_t, i>;
 
-   template <int32_t i>
-   using int32_ = static_int<int32_t, i>;
+   template <std::int32_t i>
+   using int32_ = static_int<std::int32_t, i>;
 
-   template <uint32_t i>
-   using uint32_ = static_int<uint32_t, i>;
+   template <std::uint32_t i>
+   using uint32_ = static_int<std::uint32_t, i>;
 
-   template <int64_t i>
-   using int64_ = static_int<int64_t, i>;
+   template <std::int64_t i>
+   using int64_ = static_int<std::int64_t, i>;
 
-   template <uint64_t i>
-   using uint64_ = static_int<uint64_t, i>;
+   template <std::uint64_t i>
+   using uint64_ = static_int<std::uint64_t, i>;
 
    ////////////////////////////////////////////////////////////////////////////
    // Utilities
